@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="tl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org https://tile.googleapis.com; connect-src 'self' https://photon.komoot.io https://nominatim.openstreetmap.org https://tile.googleapis.com https://places.googleapis.com https://maps.googleapis.com; worker-src 'self'; manifest-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0AA2E0">
+<meta name="description" content="Atad Patrol: pabili at padala sa Sta. Ana, Candaba, San Luis, Arayat, Mexico at San Fernando. Fixed rate ayon sa barangay.">
+<title>Atad Patrol · Pabili at Padala</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="preload" as="image" href="img/logo-480.webp">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<svg width="0" height="0" class="sprite" aria-hidden="true">
+  <defs>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5c4.4-4.6 7-8.2 7-11.3A7 7 0 1 0 5 10.2c0 3.1 2.6 6.7 7 11.3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.2 15.2 4.3 4.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-cross" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><path d="M12 2.4v3M12 18.6v3M2.4 12h3M18.6 12h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9.4h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4.6 9.4V7.1L6.2 4h11.6l1.6 3.1v2.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M5.6 9.4v9.9h12.8V9.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 19.3v-5h4v5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="m4.2 8.2 7.8-4 7.8 4v7.6l-7.8 4-7.8-4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m4.2 8.2 7.8 4 7.8-4M12 12.2v7.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-moto" viewBox="0 0 24 24"><circle cx="5.6" cy="17" r="3.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18.4" cy="17" r="3.1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.6 17h4.2l2.6-5.4h3.1l2.9 5.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13 8.2h3.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.2 3.6h2.9l1.6 4-1.9 1.3a12.4 12.4 0 0 0 5.9 5.9l1.3-1.9 4 1.6v2.9a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.2 5.8a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.4 5.6h15.2v10.2H9.6l-5.2 4V5.6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9.4h8M8 12.4h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="m13 6.5 5.5 5.5L13 17.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4.2 8.4a1.6 1.6 0 0 1 1.6-1.6h12.4a1.6 1.6 0 0 1 1.6 1.6v1.4a2.2 2.2 0 0 0 0 4.4v1.4a1.6 1.6 0 0 1-1.6 1.6H5.8a1.6 1.6 0 0 1-1.6-1.6v-1.4a2.2 2.2 0 0 0 0-4.4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14.4 8.4v7.2" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="1.6 2"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.4" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.4 19.6c.7-3.4 3.3-5.2 6.6-5.2s5.9 1.8 6.6 5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4.6h4.4M20 9V4.6h-4.4M4 15v4.4h4.4M20 15v4.4h-4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3.4l1.6-2.6h6L16.6 8H20v11H4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13.2" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-sms" viewBox="0 0 24 24"><path d="M4.4 5.6h15.2v10.2H9.6l-5.2 4V5.6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8.6" cy="10.7" r="1" fill="currentColor"/><circle cx="12" cy="10.7" r="1" fill="currentColor"/><circle cx="15.4" cy="10.7" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 7h11M9 12h11M9 17h11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4.8" cy="7" r="1.2" fill="currentColor"/><circle cx="4.8" cy="12" r="1.2" fill="currentColor"/><circle cx="4.8" cy="17" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-msgr" viewBox="0 0 24 24"><path d="M12 2.8c-5.2 0-9.2 3.8-9.2 8.9 0 2.7 1.1 5 2.9 6.6v3l2.8-1.6c1.1.3 2.3.5 3.5.5 5.2 0 9.2-3.8 9.2-8.9S17.2 2.8 12 2.8Z" fill="currentColor"/><path d="m6.6 14.3 3.1-4.9 2.7 2.1 3.9-2.1-3.1 4.9-2.7-2.1Z" fill="#fff"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.6" y="5.6" width="16.8" height="12.8" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4.4 7 7.6 5.8L19.6 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 9.5a13 13 0 0 1 18 0M6.2 13a8.4 8.4 0 0 1 11.6 0M9.4 16.4a3.8 3.8 0 0 1 5.2 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m4 4 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="app" id="app">
+  <div id="map" class="map" role="application" aria-label="Mapa"></div>
+  <div class="centerpin" id="centerPin" hidden aria-hidden="true"></div>
+
+  <header class="top">
+    <button class="brand" id="homeBtn" type="button" aria-label="Atad Patrol"><img src="img/logo-240.webp" alt="Atad Patrol" width="240" height="190"></button>
+    <div class="topacts">
+      <button class="iconbtn help" id="helpBtn" type="button" aria-label="Help">?</button>
+      <div class="lang" id="lang" role="group" aria-label="Language">
+        <span class="thumb"></span>
+        <button type="button" data-l="tl" class="on">TL</button>
+        <button type="button" data-l="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="offline" id="offline" hidden role="status"><svg class="ic sm"><use href="#i-wifi"/></svg><span id="offlineTxt"></span></div>
+
+  <div class="mapchip" id="mapChip" hidden></div>
+  <div class="gattr" id="gAttr" aria-label="Map data">Google</div>
+  <button class="fab" id="locateBtn" type="button" hidden><svg class="ic"><use href="#i-cross"/></svg></button>
+  <button class="fab recenter" id="recenterBtn" type="button" hidden><svg class="ic"><use href="#i-fit"/></svg></button>
+
+  <section class="sheet" id="sheet" aria-live="polite"></section>
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <div class="splash" id="splash" aria-hidden="true">
+    <div class="splash-in">
+      <img src="img/logo-480.webp" alt="" width="480" height="379">
+      <div class="road"><span class="dash"></span></div>
+    </div>
+  </div>
+  <noscript><p class="noscript">Kailangan ng JavaScript. Tumawag o mag-message sa Atad Patrol.</p></noscript>
+</div>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="js/config.js"></script>
+<script src="js/osm.js"></script>
+<script src="js/google.js"></script>
+<script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/adapter.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
