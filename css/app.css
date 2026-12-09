@@ -538,7 +538,15 @@ body{font-size:16px}
 .additem .thumb .ic{width:16px;height:16px}
 .ilist{list-style:none;margin:8px 0 0;padding:0}
 .ihint{color:var(--muted);font-size:14px;line-height:1.4;padding:6px 2px}
-.irow{display:flex;align-items:center;gap:8px;min-height:56px;border-bottom:1px solid var(--line)}
+.quick{display:flex;gap:6px;overflow-x:auto;margin:10px -16px 0;padding:0 16px 2px;scrollbar-width:none}
+.quick::-webkit-scrollbar{display:none}
+.qchip{flex:0 0 auto;min-height:36px;padding:0 12px;border:1px solid var(--border);border-radius:18px;background:#fff;color:var(--ink);font-size:14px;font-weight:700;white-space:nowrap}
+.qchip:active{background:var(--cyan-50)}
+.irow{display:flex;flex-direction:column;padding:4px 0 6px;border-bottom:1px solid var(--line)}
+.itop{display:flex;align-items:center;gap:8px;min-height:48px}
+.addnote{align-self:flex-start;min-height:28px;padding:0 2px;font-weight:700}
+.inote{align-self:flex-start;max-width:100%;border:0;background:none;padding:2px 2px 4px;text-align:left;font-size:14px;color:var(--muted);font-style:italic;overflow-wrap:anywhere}
+.irow .nedit{width:100%;height:40px;margin-top:2px;border:1.5px solid var(--cyan);border-radius:10px;padding:0 10px;font-size:16px;color:var(--ink);outline:0}
 .irow.new{animation:rise .25s var(--ease)}
 .iname{flex:1;min-width:0;text-align:left;border:0;background:none;padding:10px 2px;font-size:17px;font-weight:600;color:var(--ink);overflow-wrap:anywhere;cursor:text}
 .irow .iedit{flex:1;min-width:0;height:44px;border:1.5px solid var(--cyan);border-radius:10px;padding:0 10px;font-size:17px;color:var(--ink);outline:0}

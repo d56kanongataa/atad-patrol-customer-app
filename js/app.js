@@ -960,14 +960,21 @@
   // Pabili list: one line per item, quantity 1 to start, -/+ to change. S.items stays the
   // plain-text version ("Coke 1.5L x2, ...") that the sentence, the SMS and the backend read.
   var QTY_MAX = 99;
-  function listText() { return S.list.map(function (it) { return it.name + ' \u00d7' + it.qty; }).join(', '); }
-  function addItem(name) {
-    name = name.replace(/\s+/g, ' ').trim().slice(0, 80);
-    if (!name) return false;
-    var same = S.list.filter(function (it) { return it.name.toLowerCase() === name.toLowerCase(); })[0];
-    if (same) same.qty = Math.min(QTY_MAX, same.qty + 1); else S.list.push({ name: name, qty: 1 });
+  var QUICK = ['Bigas', 'Itlog', 'Tinapay', 'Kape', 'Asukal', 'Mantika', 'Coke 1.5L', 'Tubig'];
+  function listText() { return S.list.map(function (it) { return it.name + ' \u00d7' + it.qty + (it.note ? ' (' + it.note + ')' : ''); }).join(', '); }
+  function findItem(name) { return S.list.filter(function (it) { return it.name.toLowerCase() === name.toLowerCase(); })[0]; }
+  // A pasted or typed list ("bigas, itlog" or one per line) becomes one line per item.
+  function addItem(text) {
+    var added = false;
+    text.split(/[,;\n]+/).forEach(function (name) {
+      name = name.replace(/\s+/g, ' ').trim().slice(0, 80);
+      if (!name) return;
+      var same = findItem(name);
+      if (same) same.qty = Math.min(QTY_MAX, same.qty + 1); else S.list.push({ name: name, qty: 1, note: '' });
+      added = true;
+    });
     S.items = listText();
-    return true;
+    return added;
   }
   SHEETS.items = function (f) {
     f.appendChild(head(t('itemsTitle'), null, function () { go('A'); }));
@@ -997,6 +1004,8 @@
       form.appendChild(lab);
     }
     w.appendChild(form);
+    var quick = el('div', 'quick'); quick.setAttribute('aria-label', t('quickAdd'));
+    w.appendChild(quick);
     var ul = el('ul', 'ilist'); ul.setAttribute('aria-live', 'polite');
     w.appendChild(ul);
     if (S.errs.items) w.appendChild(el('span', 'ferr', S.errs.items));
@@ -1005,6 +1014,10 @@
     // Redraws only the list, so the keyboard stays up while adding.
     function drawList(added) {
       S.items = listText();
+      quick.textContent = '';
+      QUICK.filter(function (q) { return !findItem(q); }).forEach(function (q) {
+        quick.appendChild(btn('qchip', '+ ' + q, function () { addItem(q); S.errs.items = ''; w.classList.remove('bad'); drawList(true); }));
+      });
       ul.textContent = '';
       if (!S.list.length) { ul.appendChild(el('li', 'ihint', t('itemsHint'))); return; }
       S.list.forEach(function (it, i) {
@@ -1021,8 +1034,22 @@
         var more = btn('qbtn', '+', function () { it.qty = Math.min(QTY_MAX, it.qty + 1); drawList(); });
         more.setAttribute('aria-label', t('qtyMore') + ': ' + it.name);
         more.disabled = it.qty >= QTY_MAX;
-        ul.appendChild(kids(li, name, kids(el('div', 'step'), less, n, more)));
+        var top = kids(el('div', 'itop'), name, kids(el('div', 'step'), less, n, more));
+        // Note: hidden until asked for, then a small line under the item.
+        var note = it.note ? btn('inote', it.note, function () { editNote(li, it); }) : btn('link sm addnote', '+ ' + t('noteAdd'), function () { editNote(li, it); });
+        note.setAttribute('aria-label', (it.note ? t('noteEdit') : t('noteAdd')) + ': ' + it.name);
+        ul.appendChild(kids(li, top, note));
       });
+    }
+    function editNote(li, it) {
+      var e = el('input', 'nedit'); e.type = 'text'; e.maxLength = 120; e.value = it.note || ''; e.placeholder = t('notePh');
+      e.setAttribute('aria-label', t('noteAdd') + ': ' + it.name); e.setAttribute('enterkeyhint', 'done');
+      var done = false;
+      function save() { if (done) return; done = true; it.note = e.value.replace(/\s+/g, ' ').trim(); drawList(); }
+      e.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); save(); } if (ev.key === 'Escape') { done = true; drawList(); } });
+      e.addEventListener('blur', save);
+      li.replaceChild(e, li.lastChild);
+      e.focus();
     }
     function editRow(li, it) {
       var e = el('input', 'iedit'); e.type = 'text'; e.maxLength = 80; e.value = it.name; e.setAttribute('aria-label', t('itemEdit'));
@@ -1036,7 +1063,7 @@
       }
       e.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); save(); } if (ev.key === 'Escape') { done = true; drawList(); } });
       e.addEventListener('blur', save);
-      li.replaceChild(e, li.firstChild);
+      var top = li.firstChild; top.replaceChild(e, top.firstChild);
       e.focus(); e.select();
     }
     drawList();
@@ -1175,7 +1202,7 @@
       kind: S.kind,                       // 'buy' (pabili) | 'send' (padala)
       pickup: { label: S.a.label, lat: S.a.lat, lon: S.a.lon, zone: S.a.zone, directions: S.a.directions || '' },
       dropoff: { barangay: S.b.brgy, town: S.b.town, zone: S.b.zone, lat: S.b.lat, lon: S.b.lon, pinned: !!S.b.gps, landmark: S.landmark.trim() },
-      items: S.items.trim(), list: S.kind === 'buy' ? S.list.map(function (it) { return { name: it.name, qty: it.qty }; }) : [], photo: S.photo ? S.photo.blob : null,
+      items: S.items.trim(), list: S.kind === 'buy' ? S.list.map(function (it) { return { name: it.name, qty: it.qty, note: it.note || '' }; }) : [], photo: S.photo ? S.photo.blob : null,
       sfdoMode: S.b.zone === 'sfdo' ? S.sfdo : null,
       lines: q.lines.map(function (l) { return { k: l.k, amt: l.amt }; }),
       total: q.total,                     // estimate: the backend re-prices from its own rate table
