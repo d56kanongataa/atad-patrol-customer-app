@@ -161,6 +161,7 @@ window.ATAD_T = {
   resend: { tl: 'Ipadala ulit ang code', en: 'Send the code again' },
   resent: { tl: 'Napadala ulit.', en: 'Sent again.' },
   demoHint: { tl: 'Demo: 1234', en: 'Demo: 1234' },
+  demoGps: { tl: 'Demo: halimbawang lokasyon', en: 'Demo: sample location' },
 
   st_REQUESTED: { tl: 'Naghahanap ng driver', en: 'Finding a driver' },
   sub_REQUESTED: { tl: 'Natanggap ng base ang order mo.', en: 'The base has your order.' },

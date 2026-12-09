@@ -1,6 +1,7 @@
 /* Per-deployment settings. No secrets belong here: this file is public. */
 window.ATAD_CONFIG = {
   demo: true,                       // true = simulated orders; false = use window.ATAD_BACKEND
+  demoGps: { lat: 15.0780, lon: 120.7599 }, // demo only: stand-in spot when GPS is refused (Sta. Ana)
   basePhone: '+639505825677',       // Atad Patrol base
   messenger: 'https://m.me/AtadPatrol', // facebook.com/AtadPatrol
   facebook: 'https://www.facebook.com/AtadPatrol/',
