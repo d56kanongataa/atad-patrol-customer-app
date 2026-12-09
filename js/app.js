@@ -291,12 +291,15 @@
     var bottom = wide ? size.y - 24 : size.y - sh - 14;
     var top = 64 + 48;
     if (bottom - top < 80) top = Math.max(58, bottom - 80);
-    var z, a, b;
+    // Name cards hang to the right of the pins: keep the widest one on screen too.
+    var lab = 0, z, a, b;
+    document.querySelectorAll('.mpin-l').forEach(function (e) { lab = Math.max(lab, e.offsetWidth - 20); });
+    function box(z) { var r = L.bounds(pts.map(function (p) { return map.project(ll(p), z); })); r.max.x += lab; return r; }
     for (z = 16; z > map.getMinZoom(); z--) {
-      a = L.bounds(pts.map(function (p) { return map.project(ll(p), z); }));
+      a = box(z);
       if (a.max.x - a.min.x <= right - left && a.max.y - a.min.y <= bottom - top) break;
     }
-    a = L.bounds(pts.map(function (p) { return map.project(ll(p), z); }));
+    a = box(z);
     b = a.getCenter().subtract(L.point((left + right) / 2, (top + bottom) / 2).subtract(size.divideBy(2)));
     map.flyTo(map.unproject(b, z), z, { animate: !RM, duration: 0.68 });
   }
@@ -746,10 +749,17 @@
     if (S.bQuery) search(S.bQuery); else idle();
   };
 
+  // Demo builds (and the artifact preview, where the browser refuses location) stand in a
+  // sample spot so "Dito sa akin" still shows the flow. Never used when demo is off.
+  function getPos(ok, fail, opts) {
+    var demo = CFG.demo && CFG.demoGps ? function () { toast(t('demoGps')); ok({ coords: { latitude: CFG.demoGps.lat, longitude: CFG.demoGps.lon } }); } : null;
+    if (!navigator.geolocation) { (demo || fail)(null); return; }
+    navigator.geolocation.getCurrentPosition(ok, demo || fail, opts);
+  }
   function locateMe() {
-    if (!navigator.geolocation) { S.gpsMsg = t('gpsNo'); S.bMode = 'map'; render(); return; }
+    if (!navigator.geolocation && !(CFG.demo && CFG.demoGps)) { S.gpsMsg = t('gpsNo'); S.bMode = 'map'; render(); return; }
     S.locating = true; S.gpsMsg = ''; render();
-    navigator.geolocation.getCurrentPosition(function (pos) {
+    getPos(function (pos) {
       if (!S.locating || S.step !== 'B') return;
       S.locating = false;
       var p = { lat: pos.coords.latitude, lon: pos.coords.longitude };
@@ -1295,8 +1305,7 @@
   });
   $('locateBtn').addEventListener('click', function () {
     if (S.step === 'B' && S.bMode !== 'map') { locateMe(); return; }
-    if (!navigator.geolocation) return;
-    navigator.geolocation.getCurrentPosition(function (p) { S.bHint = null; manual = false; flyUnder({ lat: p.coords.latitude, lon: p.coords.longitude }, 16); },
+    getPos(function (p) { S.bHint = null; manual = false; flyUnder({ lat: p.coords.latitude, lon: p.coords.longitude }, 16); },
       function () { toast(t('gpsFail')); }, { timeout: 10000, maximumAge: 60000 });
   });
   $('locateBtn').setAttribute('aria-label', 'GPS');

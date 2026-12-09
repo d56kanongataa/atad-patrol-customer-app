@@ -3,7 +3,7 @@
 The page the Facebook Page links to. A customer picks **Pabili** (buy for me) or **Padala** (send), chooses where from and which barangay it goes to, sees the rate-card price, and places the order. Then they follow the driver on the map. Dispatch and the driver side are not here; they plug in through `js/adapter.js` (Takeaway Pacific later).
 
 Run it: serve the folder over HTTPS (any static host). For a local look: `python3 -m http.server` in this folder, then open `http://localhost:8000/`.
-Demo switches: `?demo=fast` runs the order states quickly, `?demo=nodriver` shows the "no driver free" path. The demo OTP is `1234`.
+Demo switches: `?demo=fast` (or `#fast`) runs the order states quickly, `?demo=nodriver` (or `#nodriver`) shows the "no driver free" path. The hash form works where the query string is dropped, such as the claude.ai preview link. The demo OTP is `1234`. In demo mode, when the browser refuses GPS (the preview always does), "Dito sa akin" uses the sample spot `demoGps` in `config.js` and says so.
 
 ## What is better than the demo
 

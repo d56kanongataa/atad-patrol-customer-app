@@ -17,8 +17,10 @@
   if (window.ATAD_BACKEND && !cfg.demo) { window.ATAD_API = window.ATAD_BACKEND; return; }
 
   var params = new URLSearchParams(location.search);
-  var noDriver = params.get('demo') === 'nodriver';
-  var fast = params.get('demo') === 'fast';
+  // ?demo=fast or #fast (hash works where the query string is dropped, e.g. the preview link)
+  var mode = params.get('demo') || location.hash.slice(1);
+  var noDriver = mode === 'nodriver';
+  var fast = mode === 'fast';
   var orders = {};
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   function r4() { return String(Math.floor(1000 + Math.random() * 9000)); }
