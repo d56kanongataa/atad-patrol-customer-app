@@ -33,8 +33,9 @@ a{color:inherit}
 /* ---------------------------------------------------------------- map */
 .map{position:absolute;inset:0;background:var(--paper);z-index:1}
 .leaflet-container{background:var(--paper);font:inherit}
-/* Real tiles pulled toward the Atad palette (pale blue ground, white roads). Unverified on live tiles. */
-.leaflet-tile-pane{filter:grayscale(1) sepia(.25) hue-rotate(165deg) saturate(1.9) brightness(1.07) contrast(.9)}
+/* Real tiles as they are. The drawn map and its town labels only show when tiles fail
+   (offline, blocked, preview), never mixed in with the real map. */
+.app:not(.notiles) .leaflet-drawn-pane,.app:not(.notiles) .townlbl{display:none}
 .notiles .leaflet-control-attribution{display:none}
 .leaflet-control-attribution{font-size:10px;background:rgba(255,255,255,.8)!important;margin-bottom:calc(var(--sheet-h) - 4px)!important;transition:margin .3s var(--ease)}
 .townlbl span{display:block;transform:translate(-50%,-50%);white-space:nowrap;font-size:10.5px;font-weight:800;letter-spacing:.24em;color:#5D7A90;
