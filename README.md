@@ -14,7 +14,7 @@ Demo switches: `?demo=fast` (or `#fast`) runs the order states quickly, `?demo=n
 | Motion | Pins, route draw | Pins drop with squash and a name card, curved route draws A→B, radar while matching, top-down rider that turns with the road, leaves a trail and carries an ETA bubble, camera follows unless the customer pans (then a recenter button) |
 | Price screen | Long scroll | One screen on 320–414 px phones; optional extras (landmark, receiver, extra stores) are chips that open on tap |
 | Price | Rate card, two numbers off | Exactly the 10 Mar 2026 card (Talang ₱190, Talipapa ₱70), plus groceries/palengke ₱35 and extra-store fees as receipt lines. Full rate card viewable in-app |
-| Pabili | One text line | One line **or** a photo of the written list (shrunk on the phone to ~150 KB before sending), goods cap shown up front |
+| Pabili | One text line | A shopping list (type an item, Enter adds it at quantity 1, −/+ to change, tap the name to edit, the bin at 1 removes it) **or** a photo of the written list (shrunk on the phone to ~150 KB before sending), goods cap shown up front |
 | GPS fails / denied | Not handled | Clear message, barangay list stays open, "drop a pin" by dragging the map |
 | Place not in the list | Dead end | Type anything, then pin it (pickup and drop-off) |
 | No driver | Not handled | After 90 s (or when the backend says so): call the base, text the order, or keep waiting |
