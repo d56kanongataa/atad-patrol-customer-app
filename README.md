@@ -34,7 +34,7 @@ Every screen: one question, at most one box and two buttons, no subtitles. Call,
 
 Built around the logo: lettering cyan `#0AA2E0` for the brand, active states and route; scooter red `#E0141F` for the one main button per screen and the pickup pin; helmet navy `#2B3FA0` for the drop-off pin and driver. Red is also used for errors, which is the one overlap with DESIGN-RULES.md (we went with the logo look as asked). Contrast: white text only sits on red, navy and ink; cyan carries dark text.
 
-Depth: soft light from the top-left. Main buttons are raised with a pressable edge and a coloured glow, map controls are frosted glass, fields sit slightly into the sheet, home icons are tilted 3D blocks, pins are lit with a gloss and a soft contact shadow, and the drawn map's village blocks stand up off the ground. The map itself is not tilted: Leaflet can't, and a tilted 3D map needs a vector-tile engine (MapLibre) and a paid tile provider.
+Look: flat and plain, like a standard food or delivery app. Solid brand colours, white cards with thin borders, one soft shadow only on things that float over the map (top buttons, the sheet, pins). No gradients, raised edges, tilted icons or glows.
 
 Finishing details: borders are see-through ink so they work on any colour, nested corners follow outer radius minus padding, gradients blend in OKLCH, icon strokes match the bold text, long sheets fade at the bottom while there is more, status icons swap with a short blur, and the camera fits the route into the visible map between the top bar and the sheet. No dark mode: the app is used outdoors in sunlight.
 
