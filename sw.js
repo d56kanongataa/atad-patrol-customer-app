@@ -1,5 +1,5 @@
 /* Offline shell + a small tile cache. Bump VERSION on every deploy. */
-var VERSION = 'atad-v7';
+var VERSION = 'atad-v8';
 var SHELL = ['./', 'index.html', 'css/app.css', 'js/config.js', 'js/osm.js', 'js/google.js', 'js/data.js', 'js/i18n.js', 'js/adapter.js', 'js/app.js',
   'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css', 'img/logo-240.webp', 'img/logo-480.webp', 'img/icon-192.png', 'manifest.webmanifest'];
 var TILES = 'atad-tiles-v1', TILE_MAX = 400;

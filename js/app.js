@@ -155,7 +155,7 @@
     L.polyline(HWY, Object.assign({ className: 'd-hwy', weight: 7 }, o)).addTo(map);
   })();
 
-  var tiles = L.tileLayer(CFG.tiles, { maxZoom: 19, attribution: CFG.tileAttribution, crossOrigin: false, className: 'tiles' });
+  var tiles = L.tileLayer(CFG.tiles, { maxZoom: 19, attribution: CFG.tileAttribution, crossOrigin: false, className: 'tiles', referrerPolicy: 'strict-origin' });
   var tileErrors = 0;
   tiles.on('tileerror', function () { if (++tileErrors > 3) $('app').classList.add('notiles'); });
   tiles.on('tileload', function () { tileErrors = 0; $('app').classList.remove('notiles'); });
