@@ -1152,7 +1152,8 @@
       if (S.busy) return;
       if (!e164(S.phone)) { S.errs.phone = t('phoneBad'); render(); return; }
       if (!navigator.onLine) { S.offlineFail = true; render(); return; }
-      S.busy = true; render();
+      // Busy state on the button only: re-rendering would rebuild the field and bounce the keyboard.
+      S.busy = true; cta.textContent = t('sending'); cta.disabled = true;
       API.sendOtp(e164(S.phone)).then(function () { S.busy = false; S.code = ''; S.codeErr = ''; go('verify'); }, netFail);
     });
     cta.disabled = S.busy;
@@ -1184,10 +1185,11 @@
     f.appendChild(cw);
     if (API.demo) f.appendChild(kids(el('p', 'demochip'), el('span', null, t('demoHint'))));
     f.appendChild(btn('link sm', t('resend'), function () { API.sendOtp(e164(S.phone)); toast(t('resent')); }));
-    setTimeout(function () { try { i.focus({ preventScroll: true }); } catch (e) {} }, 250);
+    if (!S.busy) setTimeout(function () { try { i.focus({ preventScroll: true }); } catch (e) {} }, 250);
     function check() {
       if (S.busy || S.code.length !== 4) return;
-      S.busy = true; render();
+      // Close the keyboard once and show progress in place, with no re-render until the result.
+      S.busy = true; i.blur(); box.classList.add('busy');
       API.verifyOtp(e164(S.phone), S.code).then(function (r) {
         S.busy = false;
         if (!r || !r.ok) { S.codeErr = t('verifyBad'); S.code = ''; render(); return; }
@@ -1216,7 +1218,8 @@
 
   function place() {
     var q = quote();
-    S.busy = true; S.offlineFail = false; render();
+    S.busy = true; S.offlineFail = false;
+    if (S.step !== 'verify') render();   // verify already shows its own progress
     API.createOrder(buildOrder(q)).then(function (r) {
       S.busy = false;
       S.order = { id: r.id, code: r.code, status: 'REQUESTED', total: q.total, created: Date.now(), driver: null, eta: null };
@@ -1302,6 +1305,7 @@
       var code = el('div', 'code');
       kids(code, el('span', null, t('codeSay')), el('strong', 'num', o.code));
       f.appendChild(code);
+      f.appendChild(msgrBtn('ghost wide'));
     }
 
     if (isFinal(st)) {
@@ -1329,6 +1333,14 @@
       'Hatid: ' + money(q.total) + ' · ' + (S.pay === 'gcash' ? 'GCash' : 'Cash'),
       S.rider ? 'Tatanggap: ' + S.rname.trim() + ' ' + S.rphone : '',
       'Tel: ' + (S.profile.phone || e164(S.phone) || '')].filter(Boolean).join('\n');
+  }
+  // Opens the Page's Messenger chat with the order already typed in (m.me ?text=); the customer taps Send.
+  // Sending with no tap needs the Messenger Platform Send API on a server, not this page.
+  function msgrBtn(cls) {
+    var a = el('a', cls); a.target = '_blank'; a.rel = 'noopener';
+    a.href = CFG.messenger + '?text=' + encodeURIComponent((S.order ? 'Order ' + S.order.id + '\n' : '') + smsBody());
+    kids(a, ico('msgr', 'sm'), el('span', null, t('msgrOrder')));
+    return a;
   }
   function smsBaseBtn(cls) {
     var a = el('a', cls);

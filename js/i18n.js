@@ -119,6 +119,7 @@ window.ATAD_T = {
   qtyLess: { tl: 'Bawasan', en: 'One less' },
   qtyMore: { tl: 'Dagdagan', en: 'One more' },
   qtyLabel: { tl: 'Dami', en: 'Quantity' },
+  msgrOrder: { tl: 'Ipadala ang order sa Messenger', en: 'Send the order on Messenger' },
   quickAdd: { tl: 'Madalas bilhin', en: 'Common items' },
   noteAdd: { tl: 'Note', en: 'Note' },
   noteEdit: { tl: 'Baguhin ang note', en: 'Edit note' },

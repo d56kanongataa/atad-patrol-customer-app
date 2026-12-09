@@ -195,7 +195,7 @@ a{color:inherit}
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .phonein{display:flex;align-items:center;gap:8px;padding:0 12px}
 .phonein .cc{font-weight:700;color:var(--muted)}
-.phonein input{border:0!important;padding:12px 0;flex:1;min-width:0;animation:none!important}
+.phonein input{border:0!important;padding:12px 0;flex:1;min-width:0;animation:none!important;background:none!important;box-shadow:none!important;border-radius:0}
 .otp{letter-spacing:.6em;font-size:24px!important;text-align:center;font-weight:800}
 .photo{display:flex;align-items:center;gap:10px;margin-top:8px}
 .photo .ghost{margin-top:0}
